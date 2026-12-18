@@ -60,6 +60,8 @@
   function wireFooter(shop) {
     var wa = document.getElementById('foot-wa');
     var fb = document.getElementById('foot-fb');
+    var ig = document.getElementById('foot-ig');
+    var igDot = document.getElementById('dot-ig');
     if (wa) {
       wa.href = plainWaLink(shop);
       wa.rel = 'noopener';
@@ -67,6 +69,16 @@
     }
     if (fb) {
       if (shop.facebook) { fb.href = shop.facebook; } else { fb.remove(); }
+    }
+    if (ig) {
+      if (shop.instagram) {
+        ig.href = shop.instagram;
+        ig.hidden = false;
+        if (igDot) igDot.hidden = false;
+      } else {
+        ig.remove();
+        if (igDot) igDot.remove();
+      }
     }
   }
 
