@@ -1,5 +1,5 @@
 // ZAT service worker: caches the shop so it opens offline after the first visit.
-const CACHE = 'zat-v3';
+const CACHE = 'zat-v4';
 const ASSETS = [
   "./",
   "./index.html",
@@ -11,6 +11,7 @@ const ASSETS = [
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/apple-touch-icon.png",
+  "./img/brand-mark.png",
   "./img/akhdar-burgundy-t.jpg",
   "./img/deep-blue-t.jpg",
   "./img/double-face-jacquard-t.jpg",
