@@ -34,7 +34,7 @@
   }
 
   function orderMessage(shop, product, colour, size) {
-    var lines = ['السلام عليكم 🌿', 'عايزة أطلب من ذات:', 'العباية: ' + product.name];
+    var lines = ['السلام عليكم', 'عايزة أطلب من ذات:', 'العباية: ' + product.name];
     if (colour) lines.push('اللون: ' + colour);
     if (size) lines.push('المقاس: ' + size);
     if (hasPrice(product)) lines.push('السعر: ' + priceText(product, shop));
