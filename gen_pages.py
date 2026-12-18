@@ -6,6 +6,7 @@ import os
 OUT = os.path.dirname(os.path.abspath(__file__))
 
 DELIVERY = "التوصيل من 5 لـ 7 أيام عمل"
+BUILD = "zat-v11"   # keep in step with CACHE in build.py
 
 ICONS = {
     "menu": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
@@ -36,6 +37,7 @@ def head(title, description, page):
 <meta name="description" content="{description}">
 <meta name="theme-color" content="#191715">
 <meta name="color-scheme" content="light">
+<meta name="zat-build" content="{BUILD}">
 <link rel="icon" href="icons/favicon-64.png" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">

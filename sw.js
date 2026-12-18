@@ -1,5 +1,7 @@
 // ZAT service worker: caches the shop so it opens offline after the first visit.
-const CACHE = 'zat-v10';
+// Update rules: a new CACHE name, skipWaiting on install, old caches deleted on
+// activate, and pages fetched network-first so a new build wins when online.
+const CACHE = 'zat-v11';
 const ASSETS = [
   "./",
   "./index.html",
@@ -44,19 +46,24 @@ const ASSETS = [
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE)
-      .then((cache) => cache.addAll(ASSETS))
-      .then(() => self.skipWaiting())
-  );
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    // One missing file must never block the whole update.
+    await Promise.all(ASSETS.map((url) => cache.add(url).catch(() => {})));
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    await Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)));
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
 });
 
 self.addEventListener('fetch', (event) => {
@@ -64,6 +71,25 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
+
+  // Pages: network first, cache only as the offline fallback. This is what stops a
+  // phone from staying on an old build when it is online.
+  if (req.mode === 'navigate') {
+    event.respondWith((async () => {
+      try {
+        const fresh = await fetch(req);
+        if (fresh && fresh.ok) {
+          const copy = fresh.clone();
+          caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
+        }
+        return fresh;
+      } catch (e) {
+        const hit = await caches.match(req);
+        return hit || (await caches.match('./index.html')) || Response.error();
+      }
+    })());
+    return;
+  }
 
   event.respondWith(
     caches.match(req, { ignoreSearch: false }).then((hit) => {
@@ -89,7 +115,6 @@ self.addEventListener('fetch', (event) => {
             return caches.match(thumb).then((hit) => hit || Response.error());
           }
         }
-        if (req.mode === 'navigate') return caches.match('./index.html');
         return Response.error();
       });
     })

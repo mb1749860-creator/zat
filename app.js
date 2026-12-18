@@ -926,8 +926,25 @@
     });
 
     if ('serviceWorker' in navigator) {
+      var hadController = !!navigator.serviceWorker.controller;
+      var reloading = false;
+
+      navigator.serviceWorker.addEventListener('controllerchange', function () {
+        // A newer version just took over: show it without making her hunt for a refresh.
+        if (!hadController || reloading) return;
+        reloading = true;
+        location.reload();
+      });
+
       window.addEventListener('load', function () {
-        navigator.serviceWorker.register('sw.js').catch(function () { /* offline is a bonus */ });
+        navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(function (reg) {
+          reg.update().catch(function () {});
+          // Back to the app after a while: ask for the newest build again, so an open
+          // tab or a home-screen icon cannot keep showing an old one.
+          document.addEventListener('visibilitychange', function () {
+            if (!document.hidden) reg.update().catch(function () {});
+          });
+        }).catch(function () { /* offline is a bonus */ });
       });
     }
   }
