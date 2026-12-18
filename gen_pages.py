@@ -18,6 +18,11 @@ ICONS = {
     "cash": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6.5 9.5v5M17.5 9.5v5"/></svg>',
     "truck": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h10v9H3z"/><path d="M13 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>',
     "pin": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>',
+    "heart": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.2s-7.2-4.5-7.2-9.2a4.1 4.1 0 0 1 7.2-2.6 4.1 4.1 0 0 1 7.2 2.6c0 4.7-7.2 9.2-7.2 9.2z"/></svg>',
+    "user": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.4" r="3.6"/><path d="M5 20c0-3.7 3.1-5.6 7-5.6s7 1.9 7 5.6"/></svg>',
+    "ig": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.6"/><circle cx="12" cy="12" r="3.5"/><circle cx="17.1" cy="6.9" r="1" fill="currentColor" stroke="none"/></svg>',
+    "fb": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 21v-7.2h2.5l.4-2.9h-2.9V9.1c0-.85.24-1.43 1.46-1.43h1.55V5.08c-.27-.04-1.2-.11-2.28-.11-2.26 0-3.8 1.38-3.8 3.9v2.02H8v2.9h2.42V21h3.18z"/></svg>',
+    "chev": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
 }
 
 
@@ -43,11 +48,20 @@ def head(title, description, page):
 """
 
 
+TOPSTRIP = f"""
+<div class="topstrip">
+  <div class="wrap topstrip-inner">
+    <a class="topstrip-link" data-ig-link href="#" target="_blank" rel="noopener" aria-label="إنستجرام ذات">{ICONS['ig']}</a>
+    <a class="topstrip-link" data-fb-link href="#" target="_blank" rel="noopener" aria-label="فيسبوك ذات">{ICONS['fb']}</a>
+  </div>
+</div>
+"""
+
 HEADER = f"""
 <header class="topbar" id="topbar">
   <div class="wrap topbar-inner">
-    <button class="icon-btn" id="menu-btn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="drawer">
-      {ICONS['menu']}
+    <button class="menu-btn" id="menu-btn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="drawer">
+      {ICONS['menu']}<span class="menu-btn-label">القائمة</span>
     </button>
     <a class="brand" href="index.html" aria-label="ذات — الصفحة الرئيسية">
       <span class="brand-ar">ذات</span>
@@ -58,6 +72,9 @@ HEADER = f"""
       <button type="submit" aria-label="ابحثي">{ICONS['search']}</button>
     </form>
     <div class="topbar-actions">
+      <a class="icon-btn wish-btn" href="wishlist.html" aria-label="المفضلة">
+        {ICONS['heart']}<span class="wish-count" data-wish-count hidden>0</span>
+      </a>
       <a class="icon-btn cart-btn" href="cart.html" aria-label="السلة">
         {ICONS['bag']}<span class="cart-count" data-cart-count hidden>0</span>
       </a>
@@ -87,6 +104,8 @@ DRAWER = f"""
     <p class="drawer-label">الأقسام</p>
     <div class="drawer-cats" data-cats></div>
     <p class="drawer-label">المتجر</p>
+    <a class="drawer-link" href="wishlist.html">المفضلة</a>
+    <a class="drawer-link" href="account.html">حسابي</a>
     <a class="drawer-link" href="size-guide.html">دليل المقاسات</a>
     <a class="drawer-link" href="shipping.html">الشحن والتوصيل</a>
     <a class="drawer-link" href="returns.html">الاستبدال والاسترجاع</a>
@@ -99,17 +118,15 @@ DRAWER = f"""
 
 
 def bottom(page):
-    active = {"home": "index.html", "shop": "shop.html", "cart": "cart.html"}
-
     def cls(name):
         return ' class="is-active"' if page == name else ""
 
     return f"""
 <nav class="bottombar" aria-label="تنقل سريع">
-  <a href="index.html"{cls('home')}>{ICONS['home']}<span>الرئيسية</span></a>
   <a href="shop.html"{cls('shop')}>{ICONS['grid']}<span>المتجر</span></a>
+  <a href="wishlist.html"{cls('wishlist')}>{ICONS['heart']}<span>المفضلة</span><span class="wish-count" data-wish-count hidden>0</span></a>
   <a href="cart.html"{cls('cart')}>{ICONS['bag']}<span>السلة</span><span class="cart-count" data-cart-count hidden>0</span></a>
-  <a data-wa-link href="#" target="_blank" rel="noopener">{ICONS['wa']}<span>واتساب</span></a>
+  <a href="account.html"{cls('account')}>{ICONS['user']}<span>حسابي</span></a>
 </nav>
 """
 
@@ -139,6 +156,8 @@ FOOTER = f"""
       <p class="foot-h">ذات</p>
       <a href="about.html">من نحن</a>
       <a href="contact.html">تواصلي معنا</a>
+      <a href="wishlist.html">المفضلة</a>
+      <a href="account.html">حسابي</a>
     </div>
   </div>
   <div class="wrap foot-bottom">
@@ -153,7 +172,7 @@ FOOTER = f"""
 
 
 def page(name, title, description, body, page_id):
-    html = head(title, description, page_id) + HEADER + DRAWER + body + bottom(page_id) + FOOTER
+    html = head(title, description, page_id) + TOPSTRIP + HEADER + DRAWER + body + bottom(page_id) + FOOTER
     with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
         f.write(html)
     print("wrote", name)
@@ -164,17 +183,67 @@ HOME = f"""
 <main>
   <h1 class="sr-only">ذات — عبايات خليجية</h1>
 
-  <section class="wrap hero">
-    <img class="hero-logo" src="img/brand-hero.jpg" width="900" height="900"
-         alt="ذات — فخامة في كل تفصيلة" fetchpriority="high" decoding="async">
-    <p class="hero-line">عبايات خليجية، تختاريها من هنا وتطلبيها على واتساب.</p>
+  <section class="hero-carousel" id="hero-carousel" aria-label="مختارات ذات" aria-roledescription="عرض صور">
+    <div class="hc-track">
+      <figure class="hc-slide is-brand is-active">
+        <div class="hc-brand-inner">
+          <img class="hc-brand-logo" src="img/brand-hero.jpg" width="900" height="900"
+               alt="ذات — فخامة في كل تفصيلة" fetchpriority="high" decoding="async">
+          <figcaption class="hc-brand-copy">
+            <p class="hc-kicker">ذات</p>
+            <p class="hc-title">أناقتك يعني ذات</p>
+            <p class="hc-sub">عبايات خليجية بتفاصيل راقية</p>
+            <a class="hc-cta" href="shop.html">شوفي المجموعة</a>
+          </figcaption>
+        </div>
+      </figure>
+      <figure class="hc-slide">
+        <img src="img/royal-blue.jpg" width="600" height="800" alt="عباية أزرق ملكي بحواف مكسّرة" loading="lazy" decoding="async">
+        <figcaption class="hc-copy">
+          <p class="hc-kicker">وصل الجديد</p>
+          <p class="hc-title">أزرق ملكي</p>
+          <a class="hc-cta" href="product.html?id=royal-blue">شوفي القطعة</a>
+        </figcaption>
+      </figure>
+      <figure class="hc-slide">
+        <img src="img/brown-rust.jpg" width="900" height="1200" alt="عباية مفتوحة بنقشة بني وصدأ" loading="lazy" decoding="async">
+        <figcaption class="hc-copy">
+          <p class="hc-kicker">مختارات ذات</p>
+          <p class="hc-title">بني وصدأ</p>
+          <a class="hc-cta" href="product.html?id=brown-rust">شوفي القطعة</a>
+        </figcaption>
+      </figure>
+    </div>
+    <button class="hc-arrow hc-prev" type="button" aria-label="الصورة السابقة">{ICONS['chev']}</button>
+    <button class="hc-arrow hc-next" type="button" aria-label="الصورة التالية">{ICONS['chev']}</button>
+    <div class="hc-dots" aria-label="اختيار الصورة">
+      <button class="hc-dot is-active" type="button" aria-label="الصورة ١"></button>
+      <button class="hc-dot" type="button" aria-label="الصورة ٢"></button>
+      <button class="hc-dot" type="button" aria-label="الصورة ٣"></button>
+    </div>
   </section>
 
-  <section class="wrap collage" aria-label="لمحة من المجموعة">
-    <a href="product.html?id=deep-blue" class="collage-tile"><img src="img/deep-blue.jpg" alt="عباية أزرق عميق بقصة واسعة" loading="lazy" decoding="async"></a>
-    <a href="product.html?id=indian-silk" class="collage-tile"><img src="img/indian-silk.jpg" alt="عباية حرير هندي بنقوش دافئة" loading="lazy" decoding="async"></a>
-    <a href="product.html?id=khaleeji" class="collage-tile"><img src="img/khaleeji.jpg" alt="عباية بطابع خليجي" loading="lazy" decoding="async"></a>
-    <a href="product.html?id=warm-jacquard" class="collage-tile"><img src="img/warm-jacquard.jpg" alt="عباية بنقشة جاكار دافئة" loading="lazy" decoding="async"></a>
+  <section class="mosaic" aria-label="لمحة من المجموعة">
+    <div class="mosaic-grid">
+      <a class="mosaic-tile mt-a" href="product.html?id=khaleeji"><img src="img/khaleeji-t.jpg" alt="عباية بطابع خليجي" loading="lazy" decoding="async"></a>
+      <a class="mosaic-tile mt-b" href="product.html?id=brown-rust"><img src="img/brown-rust-t.jpg" alt="عباية مفتوحة بنقشة بني وصدأ" loading="lazy" decoding="async"></a>
+      <a class="mosaic-tile mt-c" href="product.html?id=royal-blue"><img src="img/royal-blue-t.jpg" alt="عباية أزرق ملكي بحواف مكسّرة" loading="lazy" decoding="async"></a>
+      <a class="mosaic-tile mt-d" href="product.html?id=indian-silk"><img src="img/indian-silk-t.jpg" alt="عباية حرير هندي بنقوش دافئة" loading="lazy" decoding="async"></a>
+      <a class="mosaic-tile mt-e" href="product.html?id=warm-jacquard"><img src="img/warm-jacquard-t.jpg" alt="عباية بنقشة جاكار دافئة" loading="lazy" decoding="async"></a>
+      <a class="mosaic-tile mt-f" href="product.html?id=black-velvet"><img src="img/black-velvet-t.jpg" alt="عباية مخمل أسود بطرحة" loading="lazy" decoding="async"></a>
+      <span class="mosaic-word" aria-hidden="true">مخمل ومطرزة ومنقوشة</span>
+    </div>
+  </section>
+
+  <section class="wrap collection" aria-labelledby="collection-title">
+    <div class="section-head">
+      <h2 id="collection-title">أحدث المنتجات</h2>
+      <span class="count" id="collection-count"></span>
+      <span class="rule" aria-hidden="true"></span>
+    </div>
+    <div class="grid" id="grid">
+      <p class="state">لحظة… بنجهّز العبايات.</p>
+    </div>
   </section>
 
   <div id="home-rows"></div>
@@ -185,17 +254,6 @@ HOME = f"""
       <span class="rule" aria-hidden="true"></span>
     </div>
     <div class="cat-grid" id="home-cats"></div>
-  </section>
-
-  <section class="wrap collection" aria-labelledby="collection-title">
-    <div class="section-head">
-      <h2 id="collection-title">المجموعة</h2>
-      <span class="count" id="collection-count"></span>
-      <span class="rule" aria-hidden="true"></span>
-    </div>
-    <div class="grid" id="grid">
-      <p class="state">لحظة… بنجهّز العبايات.</p>
-    </div>
   </section>
 
   <section class="wrap how" aria-labelledby="how-title">
@@ -256,6 +314,44 @@ CART = """
   <div id="cart-root">
     <p class="state">لحظة…</p>
   </div>
+</main>
+"""
+
+# ------------------------------------------------------------------ wishlist
+WISHLIST = """
+<main class="wrap page">
+  <h1 class="page-title">المفضلة</h1>
+  <p class="shop-status" id="wish-status"></p>
+  <div class="grid" id="wish-grid">
+    <p class="state">لحظة…</p>
+  </div>
+</main>
+"""
+
+# ------------------------------------------------------------------ account
+ACCOUNT = """
+<main class="wrap page prose">
+  <h1 class="page-title">حسابي</h1>
+  <p>مفيش تسجيل ولا كلمة سر. طلباتك بتتم على واتساب، والسلة والمفضلة محفوظين على جهازك.</p>
+  <ul class="account-list">
+    <li><a href="wishlist.html">المفضلة<span class="account-n" data-wish-count>0</span></a></li>
+    <li><a href="cart.html">السلة<span class="account-n" data-cart-count>0</span></a></li>
+    <li><a href="shop.html">كل القطع</a></li>
+  </ul>
+  <h2>لو محتاجة حاجة</h2>
+  <ul class="contact-list">
+    <li><span class="contact-label">واتساب</span><a data-wa-link href="#" target="_blank" rel="noopener"><span data-wa-pretty></span></a></li>
+    <li><span class="contact-label">إنستجرام</span><a data-ig-link href="#" target="_blank" rel="noopener">zat_abaya1</a></li>
+    <li><span class="contact-label">فيسبوك</span><a data-fb-link href="#" target="_blank" rel="noopener">صفحة ذات</a></li>
+  </ul>
+  <h2>معلومات مهمة</h2>
+  <ul class="account-list">
+    <li><a href="shipping.html">الشحن والتوصيل</a></li>
+    <li><a href="returns.html">الاستبدال والاسترجاع</a></li>
+    <li><a href="size-guide.html">دليل المقاسات</a></li>
+    <li><a href="about.html">من نحن</a></li>
+    <li><a href="contact.html">تواصلي معنا</a></li>
+  </ul>
 </main>
 """
 
@@ -349,6 +445,12 @@ page("shop.html", "المتجر | ذات ZAT",
 page("product.html", "العباية | ذات ZAT",
      "تفاصيل العباية، صورها، وألوانها. ضيفيها للسلة أو اطلبيها على واتساب.",
      PRODUCT, "product")
+page("wishlist.html", "المفضلة | ذات ZAT",
+     "القطع اللي حبيتها في ذات محفوظة هنا على جهازك، وتقدري ترجعي ليها في أي وقت.",
+     WISHLIST, "wishlist")
+page("account.html", "حسابي | ذات ZAT",
+     "حسابك في ذات: السلة والمفضلة على جهازك، والطلب على واتساب.",
+     ACCOUNT, "account")
 page("cart.html", "السلة | ذات ZAT",
      "سلة ذات: راجعي القطع والكميات، وكمّلي الطلب على واتساب.",
      CART, "cart")

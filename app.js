@@ -6,6 +6,7 @@
   'use strict';
 
   var CART_KEY = 'zat-cart-v1';
+  var WISH_KEY = 'zat-wish-v1';
   var MAX_QTY = 10;
   var DELIVERY = 'التوصيل من 5 لـ 7 أيام عمل';
 
@@ -19,7 +20,8 @@
     grid: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>',
     plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
     minus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>',
-    chev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
+    chev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
+    heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.2s-7.2-4.5-7.2-9.2a4.1 4.1 0 0 1 7.2-2.6 4.1 4.1 0 0 1 7.2 2.6c0 4.7-7.2 9.2-7.2 9.2z"/></svg>'
   };
 
   var state = { shop: null, colour: null, size: null, qty: 1, product: null };
@@ -74,6 +76,32 @@
 
   function productsIn(catId) {
     return (state.shop.products || []).filter(function (p) { return p.category === catId; });
+  }
+
+  /* ---------------- wishlist ---------------- */
+  function readWish() {
+    var raw;
+    try { raw = localStorage.getItem(WISH_KEY); } catch (e) { return []; }
+    if (!raw) return [];
+    var list;
+    try { list = JSON.parse(raw); } catch (e) { return []; }
+    if (!Array.isArray(list)) return [];
+    return list.filter(function (id) { return typeof id === 'string' && byId(id); });
+  }
+
+  function saveWish(list) {
+    try { localStorage.setItem(WISH_KEY, JSON.stringify(list)); } catch (e) { /* private mode */ }
+    paintCounts();
+  }
+
+  function isWished(id) { return readWish().indexOf(id) !== -1; }
+
+  function toggleWish(id) {
+    var list = readWish();
+    var at = list.indexOf(id);
+    if (at === -1) list.push(id); else list.splice(at, 1);
+    saveWish(list);
+    return at === -1;
   }
 
   /* ---------------- cart ---------------- */
@@ -178,6 +206,17 @@
       el.textContent = n > 99 ? '99+' : String(n);
       el.hidden = n === 0;
     });
+    var w = readWish().length;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-wish-count]'), function (el) {
+      el.textContent = w > 99 ? '99+' : String(w);
+      el.hidden = w === 0;
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('[data-wish]'), function (el) {
+      var on = isWished(el.getAttribute('data-wish'));
+      el.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var label = el.querySelector('[data-wish-label]');
+      if (label) label.textContent = on ? 'في المفضلة' : 'ضيفي للمفضلة';
+    });
   }
 
   /* ---------------- messages ---------------- */
@@ -227,6 +266,8 @@
         '</a>' +
         '<a class="card-wa" href="' + esc(waHref(productMessage(p, null, null, 1))) + '" target="_blank" rel="noopener"' +
           ' aria-label="اطلبي ' + esc(p.name) + ' على واتساب">' + SVG.wa + '</a>' +
+        '<button class="card-wish" type="button" data-wish="' + esc(p.id) + '" aria-pressed="false"' +
+          ' aria-label="المفضلة: ' + esc(p.name) + '">' + SVG.heart + '</button>' +
       '</div>' +
       '<a class="card-body" href="' + href + '">' +
         '<span class="card-name">' + esc(p.name) + '</span>' +
@@ -345,14 +386,10 @@
   function renderHome(shop) {
     var all = shop.products || [];
 
-    var latest = all.filter(function (p) { return p.new; });
-    if (!latest.length) latest = all.slice(-4);
-
     var rows = document.getElementById('home-rows');
     if (rows) {
       var order = ['velvet', 'patterned', 'embroidered'];
-      rows.innerHTML = rowMarkup('latest', 'أحدث القطع', latest.slice(0, 6), 'shop.html') +
-        order.map(function (catId) {
+      rows.innerHTML = order.map(function (catId) {
           var list = productsIn(catId);
           if (list.length < 3) return '';
           return rowMarkup('row-' + catId, categoryName(catId), list, 'shop.html?cat=' + catId);
@@ -513,6 +550,8 @@
           '<p class="product-code">' + esc(p.code) + '</p>' +
           '<h1>' + esc(p.name) + '</h1>' +
           '<p class="product-price' + (ask ? ' is-ask' : '') + '"><bdi>' + esc(priceText(p)) + '</bdi></p>' +
+          '<button type="button" class="product-wish" data-wish="' + esc(p.id) + '" aria-pressed="false">' +
+            SVG.heart + '<span data-wish-label>ضيفي للمفضلة</span></button>' +
           '<p class="product-desc">' + esc(p.description) + '</p>' +
           '<div class="divider" aria-hidden="true"></div>' +
           (p.colours && p.colours.length ?
@@ -762,6 +801,86 @@
     });
   }
 
+  /* ---------------- home carousel ---------------- */
+  function wireCarousel() {
+    var root = document.getElementById('hero-carousel');
+    if (!root) return;
+    var slides = Array.prototype.slice.call(root.querySelectorAll('.hc-slide'));
+    var dots = Array.prototype.slice.call(root.querySelectorAll('.hc-dot'));
+    if (slides.length < 2) return;
+    var i = 0;
+    var timer = null;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function show(n) {
+      i = (n + slides.length) % slides.length;
+      slides.forEach(function (slide, k) {
+        var on = k === i;
+        slide.classList.toggle('is-active', on);
+        slide.setAttribute('aria-hidden', on ? 'false' : 'true');
+      });
+      dots.forEach(function (dot, k) {
+        dot.classList.toggle('is-active', k === i);
+        if (k === i) dot.setAttribute('aria-current', 'true');
+        else dot.removeAttribute('aria-current');
+      });
+    }
+
+    function stop() {
+      if (timer) { clearInterval(timer); timer = null; }
+    }
+
+    function start() {
+      stop();
+      if (reduce || document.hidden) return;
+      timer = setInterval(function () { show(i + 1); }, 6000);
+    }
+
+    var prev = root.querySelector('.hc-prev');
+    var next = root.querySelector('.hc-next');
+    if (prev) prev.addEventListener('click', function () { show(i - 1); start(); });
+    if (next) next.addEventListener('click', function () { show(i + 1); start(); });
+    dots.forEach(function (dot, k) {
+      dot.addEventListener('click', function () { show(k); start(); });
+    });
+
+    root.addEventListener('mouseenter', stop);
+    root.addEventListener('mouseleave', start);
+    root.addEventListener('focusin', stop);
+    root.addEventListener('focusout', start);
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) stop(); else start();
+    });
+
+    show(0);
+    start();
+  }
+
+  /* ---------------- wishlist page ---------------- */
+  function renderWishlist() {
+    var grid = document.getElementById('wish-grid');
+    if (!grid) return;
+    var list = readWish().map(byId).filter(Boolean);
+    var status = document.getElementById('wish-status');
+    if (status) status.textContent = list.length ? list.length + ' قطعة في المفضلة' : '';
+    grid.innerHTML = list.length ? gridMarkup(list) :
+      '<div class="cart-empty">' +
+        '<p class="cart-empty-title">المفضلة فاضية</p>' +
+        '<p class="cart-empty-note">دوسي على القلب في أي عباية وهتفضل محفوظة هنا على جهازك.</p>' +
+        '<a class="btn btn-inline" href="shop.html">شوفي المتجر</a>' +
+      '</div>';
+  }
+
+  function wireWishlist() {
+    document.addEventListener('click', function (event) {
+      var btn = event.target.closest('[data-wish]');
+      if (!btn) return;
+      event.preventDefault();
+      toggleWish(btn.getAttribute('data-wish'));
+      if (document.body.getAttribute('data-page') === 'wishlist') renderWishlist();
+    });
+  }
+
   /* ---------------- boot ---------------- */
   function loadShop() {
     return fetch('data/products.json', { cache: 'no-cache' }).then(function (res) {
@@ -776,13 +895,17 @@
     loadShop().then(function (shop) {
       state.shop = shop;
       wireChrome(shop);
+      wireWishlist();
 
       if (page === 'home') {
         renderHome(shop);
+        wireCarousel();
       } else if (page === 'shop') {
         renderShop(shop);
       } else if (page === 'cart') {
         renderCart();
+      } else if (page === 'wishlist') {
+        renderWishlist();
       } else if (page === 'product') {
         var id = new URLSearchParams(location.search).get('id');
         var p = byId(id);

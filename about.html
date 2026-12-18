@@ -17,10 +17,17 @@
 </head>
 <body data-page="doc">
 
+<div class="topstrip">
+  <div class="wrap topstrip-inner">
+    <a class="topstrip-link" data-ig-link href="#" target="_blank" rel="noopener" aria-label="إنستجرام ذات"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.6"/><circle cx="12" cy="12" r="3.5"/><circle cx="17.1" cy="6.9" r="1" fill="currentColor" stroke="none"/></svg></a>
+    <a class="topstrip-link" data-fb-link href="#" target="_blank" rel="noopener" aria-label="فيسبوك ذات"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.6 21v-7.2h2.5l.4-2.9h-2.9V9.1c0-.85.24-1.43 1.46-1.43h1.55V5.08c-.27-.04-1.2-.11-2.28-.11-2.26 0-3.8 1.38-3.8 3.9v2.02H8v2.9h2.42V21h3.18z"/></svg></a>
+  </div>
+</div>
+
 <header class="topbar" id="topbar">
   <div class="wrap topbar-inner">
-    <button class="icon-btn" id="menu-btn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="drawer">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    <button class="menu-btn" id="menu-btn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="drawer">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="menu-btn-label">القائمة</span>
     </button>
     <a class="brand" href="index.html" aria-label="ذات — الصفحة الرئيسية">
       <span class="brand-ar">ذات</span>
@@ -31,6 +38,9 @@
       <button type="submit" aria-label="ابحثي"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
     </form>
     <div class="topbar-actions">
+      <a class="icon-btn wish-btn" href="wishlist.html" aria-label="المفضلة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.2s-7.2-4.5-7.2-9.2a4.1 4.1 0 0 1 7.2-2.6 4.1 4.1 0 0 1 7.2 2.6c0 4.7-7.2 9.2-7.2 9.2z"/></svg><span class="wish-count" data-wish-count hidden>0</span>
+      </a>
       <a class="icon-btn cart-btn" href="cart.html" aria-label="السلة">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9.5 8V6.5a2.5 2.5 0 0 1 5 0V8"/></svg><span class="cart-count" data-cart-count hidden>0</span>
       </a>
@@ -58,6 +68,8 @@
     <p class="drawer-label">الأقسام</p>
     <div class="drawer-cats" data-cats></div>
     <p class="drawer-label">المتجر</p>
+    <a class="drawer-link" href="wishlist.html">المفضلة</a>
+    <a class="drawer-link" href="account.html">حسابي</a>
     <a class="drawer-link" href="size-guide.html">دليل المقاسات</a>
     <a class="drawer-link" href="shipping.html">الشحن والتوصيل</a>
     <a class="drawer-link" href="returns.html">الاستبدال والاسترجاع</a>
@@ -76,10 +88,10 @@
 </main>
 
 <nav class="bottombar" aria-label="تنقل سريع">
-  <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1v-9.5z"/></svg><span>الرئيسية</span></a>
   <a href="shop.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span>المتجر</span></a>
+  <a href="wishlist.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.2s-7.2-4.5-7.2-9.2a4.1 4.1 0 0 1 7.2-2.6 4.1 4.1 0 0 1 7.2 2.6c0 4.7-7.2 9.2-7.2 9.2z"/></svg><span>المفضلة</span><span class="wish-count" data-wish-count hidden>0</span></a>
   <a href="cart.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9.5 8V6.5a2.5 2.5 0 0 1 5 0V8"/></svg><span>السلة</span><span class="cart-count" data-cart-count hidden>0</span></a>
-  <a data-wa-link href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.52 0-3.01-.41-4.31-1.18l-.31-.18-3.2.84.85-3.12-.2-.32a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 4.54 0 8.23 3.69 8.23 8.23 0 4.54-3.69 8.24-8.24 8.24z"/></svg><span>واتساب</span></a>
+  <a href="account.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.4" r="3.6"/><path d="M5 20c0-3.7 3.1-5.6 7-5.6s7 1.9 7 5.6"/></svg><span>حسابي</span></a>
 </nav>
 
 <footer class="foot">
@@ -106,6 +118,8 @@
       <p class="foot-h">ذات</p>
       <a href="about.html">من نحن</a>
       <a href="contact.html">تواصلي معنا</a>
+      <a href="wishlist.html">المفضلة</a>
+      <a href="account.html">حسابي</a>
     </div>
   </div>
   <div class="wrap foot-bottom">

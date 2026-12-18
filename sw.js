@@ -1,11 +1,13 @@
 // ZAT service worker: caches the shop so it opens offline after the first visit.
-const CACHE = 'zat-v8';
+const CACHE = 'zat-v10';
 const ASSETS = [
   "./",
   "./index.html",
   "./shop.html",
   "./product.html",
   "./cart.html",
+  "./wishlist.html",
+  "./account.html",
   "./size-guide.html",
   "./shipping.html",
   "./returns.html",
@@ -20,6 +22,8 @@ const ASSETS = [
   "./icons/apple-touch-icon.png",
   "./img/brand-hero.jpg",
   "./img/akhdar-burgundy-t.jpg",
+  "./img/black-velvet-t.jpg",
+  "./img/brown-rust-t.jpg",
   "./img/deep-blue-t.jpg",
   "./img/double-face-jacquard-t.jpg",
   "./img/double-face-velvet-t.jpg",
@@ -32,6 +36,7 @@ const ASSETS = [
   "./img/offwhite-t.jpg",
   "./img/pearl-grey-t.jpg",
   "./img/quiet-luxury-t.jpg",
+  "./img/royal-blue-t.jpg",
   "./img/sequin-burgundy-t.jpg",
   "./img/velvet-lace-t.jpg",
   "./img/warm-jacquard-t.jpg",
