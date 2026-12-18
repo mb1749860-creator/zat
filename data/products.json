@@ -7,10 +7,37 @@
   "facebook": "https://www.facebook.com/profile.php?id=61593886084498",
   "instagram": "https://www.instagram.com/zat_abaya1/",
   "currency": "ج.م",
+  "shipping": {
+    "fee": null,
+    "freeOver": null
+  },
+  "categories": [
+    {
+      "id": "velvet",
+      "name": "مخمل"
+    },
+    {
+      "id": "embroidered",
+      "name": "مطرزة"
+    },
+    {
+      "id": "patterned",
+      "name": "منقوشة"
+    },
+    {
+      "id": "plain",
+      "name": "سادة"
+    }
+  ],
   "products": [
     {
       "id": "fakhama-aswad",
+      "code": "ZAT-01",
       "name": "فخامة الأسود",
+      "category": "velvet",
+      "categoryName": "مخمل",
+      "fabric": "مخمل وكريب",
+      "new": false,
       "price": null,
       "sizes": [],
       "colours": [],
@@ -30,7 +57,12 @@
     },
     {
       "id": "akhdar-burgundy",
+      "code": "ZAT-02",
       "name": "الأخضر الغامق والبرجندي",
+      "category": "embroidered",
+      "categoryName": "مطرزة",
+      "fabric": null,
+      "new": true,
       "price": null,
       "sizes": [],
       "colours": [
@@ -58,7 +90,12 @@
     },
     {
       "id": "double-face-velvet",
+      "code": "ZAT-03",
       "name": "دبل فيس مخمل وشيفون",
+      "category": "velvet",
+      "categoryName": "مخمل",
+      "fabric": "مخمل وشيفون",
+      "new": false,
       "price": null,
       "sizes": [],
       "colours": [],
@@ -72,7 +109,12 @@
     },
     {
       "id": "indian-silk",
+      "code": "ZAT-04",
       "name": "حرير هندي",
+      "category": "patterned",
+      "categoryName": "منقوشة",
+      "fabric": "حرير هندي",
+      "new": false,
       "price": null,
       "sizes": [],
       "colours": [],
@@ -86,7 +128,12 @@
     },
     {
       "id": "double-face-jacquard",
+      "code": "ZAT-05",
       "name": "دبل فيس جاكار",
+      "category": "patterned",
+      "categoryName": "منقوشة",
+      "fabric": "جاكار وكريب",
+      "new": false,
       "price": null,
       "sizes": [],
       "colours": [],
@@ -100,7 +147,12 @@
     },
     {
       "id": "geometric",
+      "code": "ZAT-06",
       "name": "نقوش هندسية",
+      "category": "embroidered",
+      "categoryName": "مطرزة",
+      "fabric": null,
+      "new": false,
       "price": null,
       "sizes": [],
       "colours": [],
@@ -114,7 +166,12 @@
     },
     {
       "id": "velvet-lace",
+      "code": "ZAT-07",
       "name": "مخمل ودانتيل",
+      "category": "velvet",
+      "categoryName": "مخمل",
+      "fabric": "مخمل ودانتيل",
+      "new": false,
       "price": null,
       "sizes": [],
       "colours": [],
@@ -128,7 +185,12 @@
     },
     {
       "id": "khaleeji",
+      "code": "ZAT-08",
       "name": "طابع خليجي",
+      "category": "patterned",
+      "categoryName": "منقوشة",
+      "fabric": null,
+      "new": false,
       "price": null,
       "sizes": [],
       "colours": [],
@@ -142,7 +204,12 @@
     },
     {
       "id": "leopard",
+      "code": "ZAT-09",
       "name": "طبعة ليوبارد",
+      "category": "patterned",
+      "categoryName": "منقوشة",
+      "fabric": null,
+      "new": false,
       "price": null,
       "sizes": [],
       "colours": [],
@@ -156,7 +223,12 @@
     },
     {
       "id": "sequin-burgundy",
+      "code": "ZAT-10",
       "name": "ترتر برجندي",
+      "category": "embroidered",
+      "categoryName": "مطرزة",
+      "fabric": "ترتر",
+      "new": true,
       "price": null,
       "sizes": [],
       "colours": [],
@@ -170,7 +242,12 @@
     },
     {
       "id": "pearl-grey",
+      "code": "ZAT-11",
       "name": "رمادي باللؤلؤ",
+      "category": "embroidered",
+      "categoryName": "مطرزة",
+      "fabric": null,
+      "new": true,
       "price": null,
       "sizes": [],
       "colours": [],
@@ -184,7 +261,12 @@
     },
     {
       "id": "quiet-luxury",
+      "code": "ZAT-12",
       "name": "فخامة هادئة",
+      "category": "plain",
+      "categoryName": "سادة",
+      "fabric": null,
+      "new": false,
       "price": null,
       "sizes": [],
       "colours": [],
@@ -198,7 +280,12 @@
     },
     {
       "id": "deep-blue",
+      "code": "ZAT-13",
       "name": "أزرق عميق",
+      "category": "plain",
+      "categoryName": "سادة",
+      "fabric": null,
+      "new": false,
       "price": null,
       "sizes": [],
       "colours": [],
@@ -212,7 +299,12 @@
     },
     {
       "id": "warm-jacquard",
+      "code": "ZAT-14",
       "name": "نقشة جاكار",
+      "category": "patterned",
+      "categoryName": "منقوشة",
+      "fabric": "جاكار",
+      "new": false,
       "price": null,
       "sizes": [],
       "colours": [],
@@ -226,7 +318,12 @@
     },
     {
       "id": "four-colours",
+      "code": "ZAT-15",
       "name": "أربعة ألوان",
+      "category": "plain",
+      "categoryName": "سادة",
+      "fabric": null,
+      "new": true,
       "price": null,
       "sizes": [],
       "colours": [
@@ -245,7 +342,12 @@
     },
     {
       "id": "offwhite",
+      "code": "ZAT-16",
       "name": "أوف وايت ناعم",
+      "category": "embroidered",
+      "categoryName": "مطرزة",
+      "fabric": null,
+      "new": false,
       "price": null,
       "sizes": [],
       "colours": [],
@@ -259,7 +361,12 @@
     },
     {
       "id": "zebra",
+      "code": "ZAT-17",
       "name": "زبرا",
+      "category": "patterned",
+      "categoryName": "منقوشة",
+      "fabric": null,
+      "new": false,
       "price": null,
       "sizes": [],
       "colours": [],

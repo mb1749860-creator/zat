@@ -1,9 +1,16 @@
 // ZAT service worker: caches the shop so it opens offline after the first visit.
-const CACHE = 'zat-v5';
+const CACHE = 'zat-v8';
 const ASSETS = [
   "./",
   "./index.html",
+  "./shop.html",
   "./product.html",
+  "./cart.html",
+  "./size-guide.html",
+  "./shipping.html",
+  "./returns.html",
+  "./about.html",
+  "./contact.html",
   "./styles.css",
   "./app.js",
   "./manifest.webmanifest",
